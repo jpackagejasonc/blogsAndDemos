@@ -1,0 +1,3 @@
+# don't store the kind logs in git
+output/logs/*
+!output/logs/.keep

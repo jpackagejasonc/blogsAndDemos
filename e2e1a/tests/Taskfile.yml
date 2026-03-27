@@ -1,0 +1,131 @@
+# https://taskfile.dev
+
+version: '3'
+
+env:
+  LOCAL_IMAGE_VERSION: '{{.LOCAL_IMAGE_VERSION | default "local"}}'
+  REGISTRY: '{{.REGISTRY | default "ghcr.io"}}'
+
+tasks:
+  default:
+    cmds:
+      - task -l
+    silent: true
+
+  all:
+    desc: "Run all tests"
+    deps:
+      - requirements
+    cmds:
+      - task: build-container
+      - task: create-cluster
+      - task: set-context
+      - task: load-container
+      - task: install-chart
+      - task: verify-deployment
+    dir: tests
+    env:
+      CONTEXT: kind-test-cluster
+      TERM: xterm
+
+  build-container:
+    desc: "Build container locally"
+    cmds:
+      - docker buildx build --progress=plain -t {{.REGISTRY}}/urface:{{.LOCAL_IMAGE_VERSION}} .
+    dir: containers/urface
+    env:
+      TERM: xterm
+    status:
+      - docker images -a | grep -Eq 'urface.*local'
+
+  clean:
+    desc: "Cleanup test environment"
+    cmds:
+      - task: delete-cluster
+
+  clean-all:
+    desc: "Cleanup log files and test environment"
+    deps:
+      - clean
+    cmds:
+      - find output/logs -type f ! -name ".keep" -exec rm -- {} \;
+      - find output/logs -type d -empty -delete
+
+  create-cluster:
+    desc: "Create kind cluster"
+    cmds:
+      - kind create cluster --config tests/resources/k8s/kind-config.yaml
+    status:
+      - kind get clusters | grep -q test-cluster
+
+  delete-cluster:
+    desc: "Delete kind cluster"
+    cmds:
+      - kind delete cluster --name test-cluster
+
+  install-chart:
+    desc: "Install the helm chart"
+    deps:
+      - set-context
+      - load-container
+    cmds:
+      - helm install urface --namespace default --set image.tag="{{.LOCAL_IMAGE_VERSION}}" .
+    dir: k8s/urface
+    status:
+      - helm status urface --namespace default >/dev/null 2>&1
+
+  load-container:
+    desc: "Load container into kind cluster"
+    deps:
+      - build-container
+      - create-cluster
+    cmds:
+      - kind load docker-image {{.REGISTRY}}/urface:{{.LOCAL_IMAGE_VERSION}} --name test-cluster
+    dir: containers/urface
+    env:
+      TERM: xterm
+    status:
+      - docker exec test-cluster-control-plane crictl images | grep -Eq 'urface.*local'
+      - docker exec test-cluster-worker crictl images | grep -Eq 'urface.*local'
+      - docker exec test-cluster-worker2 crictl images | grep -Eq 'urface.*local'
+
+  logs:
+    desc: "Export logs"
+    cmds:
+      - kind export logs --name test-cluster output/logs/
+
+  requirements:
+    desc: "List requirements"
+    preconditions:
+      - sh: "command -v docker"
+        msg: "docker needs to be installed"
+      - sh: "command -v helm"
+        msg: "helm needs to be installed"
+      - sh: "command -v kind"
+        msg: "kind needs to be installed"
+      - sh: "command -v kubectl"
+        msg: "kubectl needs to be installed"
+      - sh: "command -v yq"
+        msg: "yq needs to be installed"
+    cmds:
+      - echo "requirements met"
+
+  set-context:
+    desc: "Set kubectl context to kind cluster"
+    deps:
+      - create-cluster
+    cmds:
+      - kubectl config use-context kind-test-cluster
+    status:
+      - kubectl config current-context | grep -q kind-test-cluster
+
+  verify-deployment:
+    desc: "Verify deployment from helm chart"
+    deps:
+      - install-chart
+    cmds:
+      - sleep 60
+      - test $(kubectl -n default get deployment urface -o yaml | yq '.status.readyReplicas') -eq 1
+      - kubectl -n default run --rm -it --restart=Never curl --image=chainguard/curl:latest -- -s http://urface:8888
+    env:
+      TERM: xterm

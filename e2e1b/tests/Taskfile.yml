@@ -1,0 +1,134 @@
+# https://taskfile.dev
+
+version: '3'
+
+env:
+  LOCAL_IMAGE_VERSION: '{{.LOCAL_IMAGE_VERSION | default "local"}}'
+  REGISTRY: '{{.REGISTRY | default "ghcr.io"}}'
+
+tasks:
+  default:
+    cmds:
+      - task -l
+    silent: true
+
+  all:
+    desc: "Run all tests"
+    deps:
+      - requirements
+    cmds:
+      - task: build-container
+      - task: create-cluster
+      - task: set-context
+      - task: load-container
+      - task: install-chart
+      - task: verify-deployment
+    dir: tests
+    env:
+      CONTEXT: k3d-test-cluster
+      TERM: xterm
+
+  build-container:
+    desc: "Build container locally"
+    cmds:
+      - docker buildx build --progress=plain -t {{.REGISTRY}}/urface:{{.LOCAL_IMAGE_VERSION}} .
+    dir: containers/urface
+    env:
+      TERM: xterm
+    status:
+      - docker images -a | grep -Eq 'urface.*local'
+
+  clean:
+    desc: "Cleanup test environment"
+    cmds:
+      - task: delete-cluster
+
+  clean-all:
+    desc: "Cleanup log files and test environment"
+    deps:
+      - clean
+    cmds:
+      - find output/logs -type f ! -name ".keep" -exec rm -- {} \;
+      - find output/logs -type d -empty -delete
+
+  create-cluster:
+    desc: "Create k3d cluster"
+    cmds:
+      - k3d cluster create --config tests/resources/k8s/k3d-config.yaml
+    status:
+      - k3d cluster list | grep -q test-cluster
+
+  delete-cluster:
+    desc: "Delete k3d cluster"
+    cmds:
+      - k3d cluster delete test-cluster
+
+  install-chart:
+    desc: "Install the helm chart"
+    deps:
+      - set-context
+      - load-container
+    cmds:
+      - helm install urface --namespace default --set image.tag="{{.LOCAL_IMAGE_VERSION}}" .
+    dir: k8s/urface
+    status:
+      - helm status urface --namespace default >/dev/null 2>&1
+
+  load-container:
+    desc: "Load container into k3d cluster"
+    deps:
+      - build-container
+      - create-cluster
+    cmds:
+      - k3d image import {{.REGISTRY}}/urface:{{.LOCAL_IMAGE_VERSION}} -c test-cluster
+    dir: containers/urface
+    env:
+      TERM: xterm
+    status:
+      - docker exec k3d-test-cluster-server-0 crictl images | grep -Eq 'urface.*local'
+      - docker exec k3d-test-cluster-server-1 crictl images | grep -Eq 'urface.*local'
+      - docker exec k3d-test-cluster-server-2 crictl images | grep -Eq 'urface.*local'
+
+  logs:
+    desc: "Export logs"
+    cmds:
+      - docker logs k3d-test-cluster-serverlb >output/logs/k3d-test-cluster-serverlb.log 2>&1
+      - docker logs k3d-test-cluster-server-0 >output/logs/k3d-test-cluster-server-0.log 2>&1
+      - docker logs k3d-test-cluster-server-1 >output/logs/k3d-test-cluster-server-1.log 2>&1
+      - docker logs k3d-test-cluster-server-2 >output/logs/k3d-test-cluster-server-2.log 2>&1
+
+  requirements:
+    desc: "List requirements"
+    preconditions:
+      - sh: "command -v docker"
+        msg: "docker needs to be installed"
+      - sh: "command -v helm"
+        msg: "helm needs to be installed"
+      - sh: "command -v k3d"
+        msg: "k3d needs to be installed"
+      - sh: "command -v kubectl"
+        msg: "kubectl needs to be installed"
+      - sh: "command -v yq"
+        msg: "yq needs to be installed"
+    cmds:
+      - echo "requirements met"
+
+  set-context:
+    desc: "Set kubectl context to k3d cluster"
+    deps:
+      - create-cluster
+    cmds:
+      - kubectl config use-context k3d-test-cluster
+    status:
+      - kubectl config current-context | grep -q k3d-test-cluster
+
+  verify-deployment:
+    desc: "Verify deployment from helm chart"
+    deps:
+      - install-chart
+    cmds:
+      - sleep 60
+      - test $(kubectl -n default get deployment urface -o yaml | yq '.status.readyReplicas') -eq 1
+      - kubectl -n default run --rm -it --restart=Never curl --image=chainguard/curl:latest -- -s http://urface:8888
+    env:
+      TERM: xterm

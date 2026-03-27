@@ -1,0 +1,23 @@
+---
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: urface
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: urface
+  template:
+    metadata:
+      labels:
+        app: urface
+    spec:
+      containers:
+        - name: chimerasws
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
