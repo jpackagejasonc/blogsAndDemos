@@ -1,0 +1,626 @@
+❯ task test
+task: [test:requirements] echo "requirements met"
+requirements met
+task: [test:build-container] docker buildx build --progress=plain -t ghcr.io/urface:local .
+#0 building with "colima" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 3.94kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/chimeralinux/chimera:latest
+#2 DONE 0.7s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 896B done
+#4 DONE 0.0s
+
+#5 [build 1/4] FROM docker.io/chimeralinux/chimera:latest@sha256:29102d7e12a1f464707d7aba19ce53e652d277861838ed4129178d0655444b1a
+#5 resolve docker.io/chimeralinux/chimera:latest@sha256:29102d7e12a1f464707d7aba19ce53e652d277861838ed4129178d0655444b1a done
+#5 sha256:830f6586266a34a72adabdb43ba066c2e30be2996e0517ceeff68fd560b626c0 0B / 8.01MB 0.2s
+#5 sha256:830f6586266a34a72adabdb43ba066c2e30be2996e0517ceeff68fd560b626c0 4.19MB / 8.01MB 0.3s
+#5 sha256:830f6586266a34a72adabdb43ba066c2e30be2996e0517ceeff68fd560b626c0 8.01MB / 8.01MB 0.4s done
+#5 extracting sha256:830f6586266a34a72adabdb43ba066c2e30be2996e0517ceeff68fd560b626c0 0.1s done
+#5 DONE 0.5s
+
+#6 [stage-1 2/8] RUN set -eux     && apk update --interactive=no     && apk upgrade --interactive=no     && apk --interactive=no --no-cache add         ca-certificates         shadow         tzdb     && true
+#6 0.166 + apk update '--interactive=no'
+#6 1.854  [https://repo.chimera-linux.org/current/main]
+#6 1.854 OK: 9038 distinct packages available
+#6 1.856 + apk upgrade '--interactive=no'
+#6 1.882 Preupgrading:
+#6 1.882 (1/1) Upgrading apk-tools (3.0.3-r0 -> 3.0.5-r0)
+#6 3.071 Continuing with the main upgrade transaction:
+#6 3.112 (1/9) Upgrading musl-progs (1.2.5_git20240705-r12 -> 1.2.6-r1)
+#6 3.753 (2/9) Upgrading musl (1.2.5_git20240705-r12 -> 1.2.6-r1)
+#6 4.541 (3/9) Upgrading openssl3-libs (3.6.0-r0 -> 3.6.1-r1)
+#6 5.209 (4/9) Upgrading openssl3 (3.6.0-r0 -> 3.6.1-r1)
+#6 5.372 (5/9) Upgrading libunwind (21.1.4-r0 -> 21.1.8-r0)
+#6 5.520 (6/9) Upgrading libcxxabi (21.1.4-r0 -> 21.1.8-r0)
+#6 5.675 (7/9) Upgrading libcxx (21.1.4-r0 -> 21.1.8-r0)
+#6 5.836 (8/9) Upgrading xz (5.8.1-r0 -> 5.8.2-r0)
+#6 5.992 (9/9) Upgrading chimerautils (15.0.2-r1 -> 15.0.3-r0)
+#6 6.269 Executing sd-tools-0.99.0-r4.trigger
+#6 6.279 OK: 16.9 MiB in 28 packages
+#6 6.281 + apk '--interactive=no' --no-cache add ca-certificates shadow tzdb
+#6 7.697 (1/7) Installing base-shells (0.2-r0)
+#6 7.850 (2/7) Installing linux-pam-base (0.111-r0)
+#6 8.000 (3/7) Installing linux-pam-libs (1.7.0-r1)
+#6 8.157 (4/7) Installing linux-pam (1.7.0-r1)
+#6 8.329 (5/7) Installing attr (2.5.2-r0)
+#6 8.482 (6/7) Installing shadow (4.17.2-r0)
+#6 8.668 (7/7) Installing tzdb (2025c-r0)
+#6 8.859 Executing sd-tools-0.99.0-r4.trigger
+#6 8.867 Executing base-shells-0.2-r0.trigger
+#6 8.868 * Regenerating /etc/shells...
+#6 8.872 Executing shadow-4.17.2-r0.trigger
+#6 8.885 OK: 20.8 MiB in 35 packages
+#6 8.887 + true
+#6 DONE 8.9s
+
+#7 [stage-1 3/8] RUN set -eux     && groupadd -g 1000 sws     && useradd -u 1000 -g sws sws     && apk --interactive=no --no-cache del attr base-shells linux-pam linux-pam-base linux-pam-libs shadow     && apk --interactive=no cache purge     && true
+#7 0.064 + groupadd -g 1000 sws
+#7 0.069 + useradd -u 1000 -g sws sws
+#7 0.077 + apk '--interactive=no' --no-cache del attr base-shells linux-pam linux-pam-base linux-pam-libs shadow
+#7 ...
+
+#8 [build 2/4] RUN set -eux     && apk update --interactive=no     && apk upgrade --interactive=no     && apk --interactive=no --no-cache add         bsdtar         ca-certificates         curl         file         tzdb     && true
+#8 0.166 + apk update '--interactive=no'
+#8 1.889  [https://repo.chimera-linux.org/current/main]
+#8 1.889 OK: 9038 distinct packages available
+#8 1.890 + apk upgrade '--interactive=no'
+#8 1.911 Preupgrading:
+#8 1.911 (1/1) Upgrading apk-tools (3.0.3-r0 -> 3.0.5-r0)
+#8 3.152 Continuing with the main upgrade transaction:
+#8 3.180 (1/9) Upgrading musl-progs (1.2.5_git20240705-r12 -> 1.2.6-r1)
+#8 3.823 (2/9) Upgrading musl (1.2.5_git20240705-r12 -> 1.2.6-r1)
+#8 4.609 (3/9) Upgrading openssl3-libs (3.6.0-r0 -> 3.6.1-r1)
+#8 5.265 (4/9) Upgrading openssl3 (3.6.0-r0 -> 3.6.1-r1)
+#8 5.428 (5/9) Upgrading libunwind (21.1.4-r0 -> 21.1.8-r0)
+#8 5.576 (6/9) Upgrading libcxxabi (21.1.4-r0 -> 21.1.8-r0)
+#8 5.727 (7/9) Upgrading libcxx (21.1.4-r0 -> 21.1.8-r0)
+#8 5.890 (8/9) Upgrading xz (5.8.1-r0 -> 5.8.2-r0)
+#8 6.047 (9/9) Upgrading chimerautils (15.0.2-r1 -> 15.0.3-r0)
+#8 6.267 Executing sd-tools-0.99.0-r4.trigger
+#8 6.278 OK: 16.9 MiB in 28 packages
+#8 6.281 + apk '--interactive=no' --no-cache add bsdtar ca-certificates curl file tzdb
+#8 7.697 ( 1/13) Installing libarchive-progs (3.8.5-r0)
+#8 7.889 ( 2/13) Installing c-ares (1.34.6-r0)
+#8 8.048 ( 3/13) Installing libunistring (1.3-r0)
+#8 8.262 ( 4/13) Installing libidn2 (2.3.8-r0)
+#8 8.415 ( 5/13) Installing nghttp2 (1.68.0-r0)
+#8 8.572 ( 6/13) Installing nghttp3 (1.15.0-r0)
+#8 8.731 ( 7/13) Installing libpsl (0.21.5-r1)
+#8 8.883 ( 8/13) Installing libssh2 (1.11.1-r0)
+#8 9.039 ( 9/13) Installing curl-libs (8.18.0-r0)
+#8 9.226 (10/13) Installing curl (8.18.0-r0)
+#8 9.391 (11/13) Installing file-libs (5.46-r1)
+#8 9.593 (12/13) Installing file (5.46-r1)
+#8 9.741 (13/13) Installing tzdb (2025c-r0)
+#8 9.928 Executing sd-tools-0.99.0-r4.trigger
+#8 9.936 OK: 34.5 MiB in 41 packages
+#8 9.939 + true
+#8 DONE 10.0s
+
+#9 [build 3/4] RUN set -ex;     case "linux/arm64" in         "linux/amd64") target='x86_64-unknown-linux-musl' ;;         "linux/arm64") target='aarch64-unknown-linux-musl' ;;         "linux/386") target='i686-unknown-linux-musl' ;;         "linux/arm/v7") target='armv7-unknown-linux-musleabihf' ;;         "linux/arm/v6") target='arm-unknown-linux-musleabihf' ;;         *) echo >&2 "error: unsupported linux/arm64 architecture"; exit 1 ;;     esac;     curl -s -L -o /tmp/static-web-server.tar.gz "https://github.com/static-web-server/static-web-server/releases/download/v2.41.0/static-web-server-v2.41.0-${target}.tar.gz";     tar xzvf /tmp/static-web-server.tar.gz;     cp static-web-server-v2.41.0-${target}/static-web-server /usr/local/bin/;     rm -rf /tmp/static-web-server.tar.gz static-web-server-v2.41.0-${target};     chmod +x /usr/local/bin/static-web-server
+#9 0.077 + target=aarch64-unknown-linux-musl
+#9 0.077 + curl -s -L -o /tmp/static-web-server.tar.gz https://github.com/static-web-server/static-web-server/releases/download/v2.41.0/static-web-server-v2.41.0-aarch64-unknown-linux-musl.tar.gz
+#9 0.478 + tar xzvf /tmp/static-web-server.tar.gz
+#9 0.481 x static-web-server-v2.41.0-aarch64-unknown-linux-musl/
+#9 0.481 x static-web-server-v2.41.0-aarch64-unknown-linux-musl/LICENSE-APACHE
+#9 0.482 x static-web-server-v2.41.0-aarch64-unknown-linux-musl/LICENSE-MIT
+#9 0.482 x static-web-server-v2.41.0-aarch64-unknown-linux-musl/README.md
+#9 0.482 x static-web-server-v2.41.0-aarch64-unknown-linux-musl/static-web-server
+#9 0.512 + cp static-web-server-v2.41.0-aarch64-unknown-linux-musl/static-web-server /usr/local/bin/
+#9 0.518 + rm -rf /tmp/static-web-server.tar.gz static-web-server-v2.41.0-aarch64-unknown-linux-musl
+#9 0.519 + chmod +x /usr/local/bin/static-web-server
+#9 DONE 0.5s
+
+#10 [build 4/4] RUN set -ex     && echo "Testing Docker image..."     && uname -a     && cat /etc/os-release     && static-web-server --version     && static-web-server --help     && file /usr/local/bin/static-web-server     && true
+#10 0.069 Testing Docker image...
+#10 0.069 + echo 'Testing Docker image...'
+#10 0.069 + uname -a
+#10 0.069 + cat /etc/os-release
+#10 0.069 Linux buildkitsandbox 6.8.0-100-generic #100-Ubuntu SMP PREEMPT_DYNAMIC Tue Jan 13 16:39:21 UTC 2026 aarch64
+#10 0.070 NAME="Chimera"
+#10 0.070 ID="chimera"
+#10 0.070 PRETTY_NAME="Chimera Linux"
+#10 0.070 HOME_URL="https://chimera-linux.org"
+#10 0.070 DOCUMENTATION_URL="https://chimera-linux.org/docs"
+#10 0.070 LOGO="chimera-logo"
+#10 0.070 ANSI_COLOR="0;38;2;214;79;93"
+#10 0.070 + static-web-server --version
+#10 0.070 Version:      2.41.0
+#10 0.070 Built:        2026-02-20 03:42:44 +01:00
+#10 0.070 Git commit:   ffbb23f2be02f3defb2ddd354d43723d7793bd7b
+#10 0.070 Build target: aarch64-unknown-linux-musl
+#10 0.070 Rust version: rustc 1.93.1 (01f6ddf75 2026-02-11)
+#10 0.070 License:      MIT OR Apache-2.0
+#10 0.070 Homepage:     https://static-web-server.net
+#10 0.070 Author:       Jose Quintana <https://joseluisq.net>
+#10 0.070 + static-web-server --help
+#10 0.071 General server configuration available in CLI and config file options.
+#10 0.071 
+#10 0.071 Usage: static-web-server [OPTIONS] [COMMAND]
+#10 0.071 
+#10 0.071 Commands:
+#10 0.071   generate  Generate man pages and shell completions
+#10 0.071   help      Print this message or the help of the given subcommand(s)
+#10 0.071 
+#10 0.071 Options:
+#10 0.071   -a, --host <HOST>
+#10 0.071           Host address (E.g 127.0.0.1 or ::1)
+#10 0.071           
+#10 0.071           [env: SERVER_HOST=]
+#10 0.071           [default: ::]
+#10 0.071 
+#10 0.071   -p, --port <PORT>
+#10 0.071           Host port
+#10 0.071           
+#10 0.071           [env: SERVER_PORT=]
+#10 0.071           [default: 80]
+#10 0.071 
+#10 0.071   -f, --fd <FD>
+#10 0.071           Instead of binding to a TCP port, accept incoming connections to an already-bound TCP socket listener on the specified file descriptor number (usually zero). Requires that the parent process (e.g. inetd, launchd, or systemd) binds an address and port on behalf of static-web-server, before arranging for the resulting file descriptor to be inherited by static-web-server. Cannot be used in conjunction with the port and host arguments. The included systemd unit file utilises this feature to increase security by allowing the static-web-server to be sandboxed more completely
+#10 0.071           
+#10 0.071           [env: SERVER_LISTEN_FD=]
+#10 0.071 
+#10 0.071   -n, --threads-multiplier <THREADS_MULTIPLIER>
+#10 0.071           Number of worker threads multiplier that'll be multiplied by the number of system CPUs using the formula: `worker threads = number of CPUs * n` where `n` is the value that changes here. When multiplier value is 0 or 1 then one thread per core is used. Number of worker threads result should be a number between 1 and 32,768 though it is advised to keep this value on the smaller side
+#10 0.071           
+#10 0.071           [env: SERVER_THREADS_MULTIPLIER=]
+#10 0.071           [default: 1]
+#10 0.071 
+#10 0.071   -b, --max-blocking-threads <MAX_BLOCKING_THREADS>
+#10 0.071           Maximum number of blocking threads
+#10 0.071           
+#10 0.071           [env: SERVER_MAX_BLOCKING_THREADS=]
+#10 0.071           [default: 512]
+#10 0.071 
+#10 0.071   -d, --root <ROOT>
+#10 0.071           Root directory path of static files
+#10 0.071           
+#10 0.071           [env: SERVER_ROOT=]
+#10 0.071           [default: ./public]
+#10 0.071 
+#10 0.071       --page50x <PAGE50X>
+#10 0.071           HTML file path for 50x errors. If the path is not specified or simply doesn't exist then the server will use a generic HTML error message. If a relative path is used then it will be resolved under the root directory
+#10 0.071           
+#10 0.071           [env: SERVER_ERROR_PAGE_50X=]
+#10 0.071           [default: ./50x.html]
+#10 0.071 
+#10 0.071       --page404 <PAGE404>
+#10 0.071           HTML file path for 404 errors. If the path is not specified or simply doesn't exist then the server will use a generic HTML error message. If a relative path is used then it will be resolved under the root directory
+#10 0.071           
+#10 0.071           [env: SERVER_ERROR_PAGE_404=]
+#10 0.071           [default: ./404.html]
+#10 0.071 
+#10 0.071       --page-fallback <PAGE_FALLBACK>
+#10 0.071           A HTML file path (not relative to the root) used for GET requests when the requested path doesn't exist. The fallback page is served with a 200 status code, useful when using client routers. If the path doesn't exist then the feature is not activated
+#10 0.071           
+#10 0.071           [env: SERVER_FALLBACK_PAGE=]
+#10 0.071           [default: ]
+#10 0.071 
+#10 0.071   -g, --log-level <LOG_LEVEL>
+#10 0.071           Specify a logging level in lower case. Values: error, warn, info, debug or trace
+#10 0.071           
+#10 0.071           [env: SERVER_LOG_LEVEL=]
+#10 0.071           [default: error]
+#10 0.071 
+#10 0.071       --log-with-ansi [<LOG_WITH_ANSI>]
+#10 0.071           Enable or disable ANSI escape codes for colors and other text formatting of the log output
+#10 0.071           
+#10 0.071           [env: SERVER_LOG_WITH_ANSI=]
+#10 0.071           [default: false]
+#10 0.071           [possible values: true, false]
+#10 0.071 
+#10 0.071   -c, --cors-allow-origins <CORS_ALLOW_ORIGINS>
+#10 0.071           Specify an optional CORS list of allowed origin hosts separated by commas. Host ports or protocols aren't being checked. Use an asterisk (*) to allow any host
+#10 0.071           
+#10 0.071           [env: SERVER_CORS_ALLOW_ORIGINS=]
+#10 0.071           [default: ]
+#10 0.071 
+#10 0.071   -j, --cors-allow-headers <CORS_ALLOW_HEADERS>
+#10 0.071           Specify an optional CORS list of allowed headers separated by commas. Default "origin, content-type". It requires `--cors-allow-origins` to be used along with
+#10 0.071           
+#10 0.071           [env: SERVER_CORS_ALLOW_HEADERS=]
+#10 0.071           [default: "origin, content-type, authorization"]
+#10 0.071 
+#10 0.071       --cors-expose-headers <CORS_EXPOSE_HEADERS>
+#10 0.071           Specify an optional CORS list of exposed headers separated by commas. Default "origin, content-type". It requires `--cors-expose-origins` to be used along with
+#10 0.071           
+#10 0.071           [env: SERVER_CORS_EXPOSE_HEADERS=]
+#10 0.071           [default: "origin, content-type"]
+#10 0.071 
+#10 0.071   -t, --http2 [<HTTP2>]
+#10 0.071           Enable HTTP/2 with TLS support
+#10 0.071           
+#10 0.071           [env: SERVER_HTTP2_TLS=]
+#10 0.071           [default: false]
+#10 0.071           [possible values: true, false]
+#10 0.071 
+#10 0.071       --http2-tls-cert <HTTP2_TLS_CERT>
+#10 0.071           Specify the file path to read the certificate
+#10 0.071           
+#10 0.071           [env: SERVER_HTTP2_TLS_CERT=]
+#10 0.071 
+#10 0.071       --http2-tls-key <HTTP2_TLS_KEY>
+#10 0.071           Specify the file path to read the private key
+#10 0.071           
+#10 0.071           [env: SERVER_HTTP2_TLS_KEY=]
+#10 0.071 
+#10 0.071       --https-redirect [<HTTPS_REDIRECT>]
+#10 0.071           Redirect all requests with scheme "http" to "https" for the current server instance. It depends on "http2" to be enabled
+#10 0.071           
+#10 0.071           [env: SERVER_HTTPS_REDIRECT=]
+#10 0.071           [default: false]
+#10 0.071           [possible values: true, false]
+#10 0.071 
+#10 0.071       --https-redirect-host <HTTPS_REDIRECT_HOST>
+#10 0.071           Canonical host name or IP of the HTTPS (HTTPS/2) server. It depends on "https_redirect" to be enabled
+#10 0.071           
+#10 0.071           [env: SERVER_HTTPS_REDIRECT_HOST=]
+#10 0.071           [default: localhost]
+#10 0.071 
+#10 0.071       --https-redirect-from-port <HTTPS_REDIRECT_FROM_PORT>
+#10 0.071           HTTP host port where the redirect server will listen for requests to redirect them to HTTPS. It depends on "https_redirect" to be enabled
+#10 0.071           
+#10 0.071           [env: SERVER_HTTPS_REDIRECT_FROM_PORT=]
+#10 0.071           [default: 80]
+#10 0.071 
+#10 0.071       --https-redirect-from-hosts <HTTPS_REDIRECT_FROM_HOSTS>
+#10 0.071           List of host names or IPs allowed to redirect from. HTTP requests must contain the HTTP 'Host' header and match against this list. It depends on "https_redirect" to be enabled
+#10 0.071           
+#10 0.071           [env: SERVER_HTTPS_REDIRECT_FROM_HOSTS=]
+#10 0.071           [default: localhost]
+#10 0.071 
+#10 0.071       --index-files <INDEX_FILES>
+#10 0.071           List of files that will be used as an index for requests ending with the slash character (‘/’). Files are checked in the specified order
+#10 0.071           
+#10 0.071           [env: SERVER_INDEX_FILES=]
+#10 0.071           [default: index.html]
+#10 0.071 
+#10 0.071   -x, --compression [<COMPRESSION>]
+#10 0.071           Gzip, Deflate, Brotli or Zstd compression on demand determined by the Accept-Encoding header and applied to text-based web file types only
+#10 0.071           
+#10 0.071           [env: SERVER_COMPRESSION=]
+#10 0.071           [default: true]
+#10 0.071           [possible values: true, false]
+#10 0.071 
+#10 0.071       --compression-level <COMPRESSION_LEVEL>
+#10 0.071           Compression level to apply for Gzip, Deflate, Brotli or Zstd compression
+#10 0.071 
+#10 0.071           Possible values:
+#10 0.071           - fastest: Fastest execution at the expense of larger file sizes
+#10 0.071           - best:    Smallest file size but potentially slow
+#10 0.071           - default: Algorithm-specific default compression level setting
+#10 0.071           
+#10 0.071           [env: SERVER_COMPRESSION_LEVEL=]
+#10 0.071           [default: default]
+#10 0.071 
+#10 0.071       --compression-static [<COMPRESSION_STATIC>]
+#10 0.071           Look up the pre-compressed file variant (`.gz`, `.br` or `.zst`) on disk of a requested file and serves it directly if available. The compression type is determined by the `Accept-Encoding` header
+#10 0.071           
+#10 0.071           [env: SERVER_COMPRESSION_STATIC=]
+#10 0.071           [default: false]
+#10 0.071           [possible values: true, false]
+#10 0.071 
+#10 0.071   -z, --directory-listing [<DIRECTORY_LISTING>]
+#10 0.071           Enable directory listing for all requests ending with the slash character (‘/’)
+#10 0.071           
+#10 0.071           [env: SERVER_DIRECTORY_LISTING=]
+#10 0.071           [default: false]
+#10 0.071           [possible values: true, false]
+#10 0.071 
+#10 0.071       --directory-listing-order <DIRECTORY_LISTING_ORDER>
+#10 0.071           Specify a default code number to order directory listing entries per `Name`, `Last modified` or `Size` attributes (columns). Code numbers supported: 0 (Name asc), 1 (Name desc), 2 (Last modified asc), 3 (Last modified desc), 4 (Size asc), 5 (Size desc). Default 6 (unordered)
+#10 0.071           
+#10 0.071           [env: SERVER_DIRECTORY_LISTING_ORDER=]
+#10 0.071           [default: 6]
+#10 0.071 
+#10 0.071       --directory-listing-format <DIRECTORY_LISTING_FORMAT>
+#10 0.071           Specify a content format for directory listing entries. Formats supported: "html" or "json". Default "html"
+#10 0.071 
+#10 0.071           Possible values:
+#10 0.071           - html: HTML format to display (default)
+#10 0.071           - json: JSON format to display
+#10 0.071           
+#10 0.071           [env: SERVER_DIRECTORY_LISTING_FORMAT=]
+#10 0.071           [default: html]
+#10 0.071 
+#10 0.071       --directory-listing-download=<DIRECTORY_LISTING_DOWNLOAD>
+#10 0.071           Specify list of enabled format(s) for directory download. Format supported: `targz`. Default to empty list (disabled)
+#10 0.071 
+#10 0.071           Possible values:
+#10 0.071           - targz: Gunzip-compressed tarball (.tar.gz)
+#10 0.071           
+#10 0.071           [env: SERVER_DIRECTORY_LISTING_DOWNLOAD=]
+#10 0.071 
+#10 0.071       --security-headers [<SECURITY_HEADERS>]
+#10 0.071           Enable security headers by default when HTTP/2 feature is activated. Headers included: "Strict-Transport-Security: max-age=63072000; includeSubDomains; preload" (2 years max-age), "X-Frame-Options: DENY" and "Content-Security-Policy: frame-ancestors 'self'"
+#10 0.071           
+#10 0.071           [env: SERVER_SECURITY_HEADERS=]
+#10 0.071           [default: false]
+#10 0.071           [possible values: true, false]
+#10 0.071 
+#10 0.071   -e, --cache-control-headers [<CACHE_CONTROL_HEADERS>]
+#10 0.071           Enable cache control headers for incoming requests based on a set of file types. The file type list can be found on `src/control_headers.rs` file
+#10 0.071           
+#10 0.071           [env: SERVER_CACHE_CONTROL_HEADERS=]
+#10 0.071           [default: true]
+#10 0.071           [possible values: true, false]
+#10 0.071 
+#10 0.071       --basic-auth <BASIC_AUTH>
+#10 0.071           It provides The "Basic" HTTP Authentication scheme using credentials as "user-id:password" pairs. Password must be encoded using the "BCrypt" password-hashing function
+#10 0.071           
+#10 0.071           [env: SERVER_BASIC_AUTH=]
+#10 0.071           [default: ]
+#10 0.071 
+#10 0.071   -q, --grace-period <GRACE_PERIOD>
+#10 0.071           Defines a grace period in seconds after a `SIGTERM` signal is caught which will delay the server before to shut it down gracefully. The maximum value is 255 seconds
+#10 0.071           
+#10 0.071           [env: SERVER_GRACE_PERIOD=]
+#10 0.071           [default: 0]
+#10 0.071 
+#10 0.071   -w, --config-file <CONFIG_FILE>
+#10 0.071           Server TOML configuration file path
+#10 0.071           
+#10 0.071           [env: SERVER_CONFIG_FILE=]
+#10 0.071           [default: ./sws.toml]
+#10 0.071 
+#10 0.071       --log-remote-address [<LOG_REMOTE_ADDRESS>]
+#10 0.071           Log incoming requests information along with its remote address if available using the `info` log level
+#10 0.071           
+#10 0.071           [env: SERVER_LOG_REMOTE_ADDRESS=]
+#10 0.071           [default: false]
+#10 0.071           [possible values: true, false]
+#10 0.071 
+#10 0.071       --log-x-real-ip [<LOG_X_REAL_IP>]
+#10 0.071           Log the X-Real-IP header for remote IP information
+#10 0.071           
+#10 0.071           [env: SERVER_LOG_X_REAL_IP=]
+#10 0.071           [default: false]
+#10 0.071           [possible values: true, false]
+#10 0.071 
+#10 0.071       --log-forwarded-for [<LOG_FORWARDED_FOR>]
+#10 0.071           Log the X-Forwarded-For header for remote IP information
+#10 0.071           
+#10 0.071           [env: SERVER_LOG_FORWARDED_FOR=]
+#10 0.071           [default: false]
+#10 0.071           [possible values: true, false]
+#10 0.071 
+#10 0.071       --trusted-proxies <TRUSTED_PROXIES>
+#10 0.071           List of IPs to use X-Forwarded-For from. The default is to trust all
+#10 0.071           
+#10 0.071           [env: SERVER_TRUSTED_PROXIES=]
+#10 0.071 
+#10 0.071       --redirect-trailing-slash [<REDIRECT_TRAILING_SLASH>]
+#10 0.071           Check for a trailing slash in the requested directory URI and redirect permanently (308) to the same path with a trailing slash suffix if it is missing
+#10 0.071           
+#10 0.071           [env: SERVER_REDIRECT_TRAILING_SLASH=]
+#10 0.071           [default: true]
+#10 0.071           [possible values: true, false]
+#10 0.071 
+#10 0.071       --ignore-hidden-files [<IGNORE_HIDDEN_FILES>]
+#10 0.071           Ignore hidden files/directories (dotfiles), preventing them to be served and being included in auto HTML index pages (directory listing)
+#10 0.071           
+#10 0.071           [env: SERVER_IGNORE_HIDDEN_FILES=]
+#10 0.071           [default: true]
+#10 0.071           [possible values: true, false]
+#10 0.071 
+#10 0.071       --disable-symlinks [<DISABLE_SYMLINKS>]
+#10 0.071           Prevent following files or directories if any path name component is a symbolic link
+#10 0.071           
+#10 0.071           [env: SERVER_DISABLE_SYMLINKS=]
+#10 0.071           [default: true]
+#10 0.071           [possible values: true, false]
+#10 0.071 
+#10 0.071       --accept-markdown [<ACCEPT_MARKDOWN>]
+#10 0.071           Enable markdown content negotiation. When a client sends Accept: text/markdown, serve .md or .html.md files if available
+#10 0.071           
+#10 0.071           [env: SERVER_ACCEPT_MARKDOWN=]
+#10 0.071           [default: false]
+#10 0.071           [possible values: true, false]
+#10 0.071 
+#10 0.071       --health [<HEALTH>]
+#10 0.071           Add a /health endpoint that doesn't generate any log entry and returns a 200 status code. This is especially useful with Kubernetes liveness and readiness probes
+#10 0.071           
+#10 0.071           [env: SERVER_HEALTH=]
+#10 0.071           [default: false]
+#10 0.071           [possible values: true, false]
+#10 0.071 
+#10 0.071       --experimental-metrics [<EXPERIMENTAL_METRICS>]
+#10 0.071           Add a /metrics endpoint that returns a Prometheus metrics response
+#10 0.071           
+#10 0.071           [env: SERVER_EXPERIMENTAL_METRICS=]
+#10 0.071           [default: false]
+#10 0.071           [possible values: true, false]
+#10 0.071 
+#10 0.071       --maintenance-mode [<MAINTENANCE_MODE>]
+#10 0.071           Enable the server's maintenance mode functionality
+#10 0.071           
+#10 0.071           [env: SERVER_MAINTENANCE_MODE=]
+#10 0.071           [default: false]
+#10 0.071           [possible values: true, false]
+#10 0.071 
+#10 0.071       --maintenance-mode-status <MAINTENANCE_MODE_STATUS>
+#10 0.071           Provide a custom HTTP status code when entering into maintenance mode. Default 503
+#10 0.071           
+#10 0.071           [env: SERVER_MAINTENANCE_MODE_STATUS=]
+#10 0.071           [default: 503]
+#10 0.071 
+#10 0.071       --maintenance-mode-file <MAINTENANCE_MODE_FILE>
+#10 0.071           Provide a custom maintenance mode HTML file. If not provided then a generic message will be displayed
+#10 0.071           
+#10 0.071           [env: SERVER_MAINTENANCE_MODE_FILE=]
+#10 0.071           [default: ]
+#10 0.071 
+#10 0.071   -V, --version
+#10 0.071           Print version info and exit
+#10 0.071 
+#10 0.071   -h, --help
+#10 0.071           Print help (see a summary with '-h')
+#10 0.071 + file /usr/local/bin/static-web-server
+#10 0.075 /usr/local/bin/static-web-server: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+#10 0.076 + true
+#10 DONE 0.1s
+
+#7 [stage-1 3/8] RUN set -eux     && groupadd -g 1000 sws     && useradd -u 1000 -g sws sws     && apk --interactive=no --no-cache del attr base-shells linux-pam linux-pam-base linux-pam-libs shadow     && apk --interactive=no cache purge     && true
+#7 1.700 (1/6) Purging shadow (4.17.2-r0)
+#7 1.703 (2/6) Purging base-shells (0.2-r0)
+#7 1.704 (3/6) Purging linux-pam (1.7.0-r1)
+#7 1.706 (4/6) Purging linux-pam-base (0.111-r0)
+#7 1.706 (5/6) Purging attr (2.5.2-r0)
+#7 1.706 (6/6) Purging linux-pam-libs (1.7.0-r1)
+#7 1.707 OK: 18.4 MiB in 29 packages
+#7 1.708 + apk '--interactive=no' cache purge
+#7 1.728 + true
+#7 DONE 1.7s
+
+#11 [stage-1 4/8] RUN set -eux     && mkdir -p /home/sws/public     && chown -R sws:sws /home/sws     && ln -s /home/sws/public /var/public     && chown -R sws:sws /var/public     && true
+#11 0.065 + mkdir -p /home/sws/public
+#11 0.066 + chown -R sws:sws /home/sws
+#11 0.067 + ln -s /home/sws/public /var/public
+#11 0.068 + chown -R sws:sws /var/public
+#11 0.068 + true
+#11 DONE 0.1s
+
+#12 [stage-1 5/8] COPY --from=build --chown=sws:sws     /usr/local/bin/static-web-server /usr/local/bin/static-web-server
+#12 DONE 0.0s
+
+#13 [stage-1 6/8] COPY --chown=sws:sws     ./entrypoint.sh /usr/local/bin/entrypoint.sh
+#13 DONE 0.0s
+
+#14 [stage-1 7/8] COPY --chown=sws:sws     ./public /home/sws/public
+#14 DONE 0.0s
+
+#15 [stage-1 8/8] WORKDIR /home/sws
+#15 DONE 0.0s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 0.4s done
+#16 exporting manifest sha256:e9484d97807e804a2accf724b83e643089d2ea71f23590b0a5eb094b715cdfd8
+#16 exporting manifest sha256:e9484d97807e804a2accf724b83e643089d2ea71f23590b0a5eb094b715cdfd8 done
+#16 exporting config sha256:5acd2db8eb6e3d4c39061a96275b1879d1b6df0e69fd9ab1942befa3639af349 done
+#16 exporting attestation manifest sha256:8bb2a89e5e7f57c69660274c6a9ed509ac0e6ecfcd00f83e0916b2e731e6d3d5 done
+#16 exporting manifest list sha256:02c30f460d20b9bf3213f5a7571e4fe8b4437f42616937b56a802151f3743e99 done
+#16 naming to ghcr.io/urface:local done
+#16 unpacking to ghcr.io/urface:local 0.1s done
+#16 DONE 0.6s
+task: [test:create-cluster] k3d cluster create --config tests/resources/k8s/k3d-config.yaml
+INFO[0000] Using config file tests/resources/k8s/k3d-config.yaml (k3d.io/v1alpha5#simple) 
+INFO[0000] Prep: Network                                
+INFO[0000] Created network 'k3d-test-cluster'           
+INFO[0000] Created image volume k3d-test-cluster-images 
+INFO[0000] Starting new tools node...                   
+INFO[0000] Creating initializing server node            
+INFO[0000] Creating node 'k3d-test-cluster-server-0'    
+INFO[0000] Pulling image 'docker.io/rancher/k3s:v1.33.6-k3s1' 
+INFO[0000] Pulling image 'ghcr.io/k3d-io/k3d-tools:5.8.3' 
+INFO[0003] Starting node 'k3d-test-cluster-tools'       
+INFO[0005] Creating node 'k3d-test-cluster-server-1'    
+INFO[0006] Creating node 'k3d-test-cluster-server-2'    
+INFO[0006] Creating LoadBalancer 'k3d-test-cluster-serverlb' 
+INFO[0006] Pulling image 'ghcr.io/k3d-io/k3d-proxy:5.8.3' 
+INFO[0008] Using the k3d-tools node to gather environment information 
+INFO[0008] Starting new tools node...                   
+INFO[0008] Starting node 'k3d-test-cluster-tools'       
+INFO[0009] Starting cluster 'test-cluster'              
+INFO[0009] Starting the initializing server...          
+INFO[0009] Starting node 'k3d-test-cluster-server-0'    
+INFO[0011] Starting servers...                          
+INFO[0011] Starting node 'k3d-test-cluster-server-1'    
+INFO[0030] Starting node 'k3d-test-cluster-server-2'    
+INFO[0045] All agents already running.                  
+INFO[0045] Starting helpers...                          
+INFO[0045] Starting node 'k3d-test-cluster-serverlb'    
+INFO[0052] Injecting records for hostAliases (incl. host.k3d.internal) and for 5 network members into CoreDNS configmap... 
+INFO[0054] Cluster 'test-cluster' created successfully! 
+INFO[0054] You can now use it like this:                
+kubectl cluster-info
+task: Task "test:create-cluster" is up to date
+task: Task "test:set-context" is up to date
+task: Task "test:create-cluster" is up to date
+task: Task "test:build-container" is up to date
+task: [test:load-container] k3d image import ghcr.io/urface:local -c test-cluster
+INFO[0000] Importing image(s) into cluster 'test-cluster' 
+INFO[0000] Saving 1 image(s) from runtime...            
+INFO[0001] Importing images into nodes...               
+INFO[0001] Importing images from tarball '/k3d/images/k3d-test-cluster-images-20260327150755.tar' into node 'k3d-test-cluster-server-1'... 
+INFO[0001] Importing images from tarball '/k3d/images/k3d-test-cluster-images-20260327150755.tar' into node 'k3d-test-cluster-server-0'... 
+INFO[0001] Importing images from tarball '/k3d/images/k3d-test-cluster-images-20260327150755.tar' into node 'k3d-test-cluster-server-2'... 
+INFO[0003] Removing the tarball(s) from image volume... 
+INFO[0004] Removing k3d-tools node...                   
+INFO[0004] Successfully imported image(s)               
+INFO[0004] Successfully imported 1 image(s) into 1 cluster(s) 
+task: Task "test:create-cluster" is up to date
+task: Task "test:create-cluster" is up to date
+task: Task "test:build-container" is up to date
+task: Task "test:set-context" is up to date
+task: Task "test:load-container" is up to date
+task: [test:install-chart] helm install urface --namespace default --set image.tag="local" .
+NAME: urface
+LAST DEPLOYED: Fri Mar 27 15:08:00 2026
+NAMESPACE: default
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+task: Task "test:create-cluster" is up to date
+task: Task "test:create-cluster" is up to date
+task: Task "test:build-container" is up to date
+task: Task "test:set-context" is up to date
+task: Task "test:load-container" is up to date
+task: Task "test:install-chart" is up to date
+task: [test:verify-deployment] sleep 60
+task: [test:verify-deployment] test $(kubectl -n default get deployment urface -o yaml | yq '.status.readyReplicas') -eq 1
+task: [test:verify-deployment] kubectl -n default run --rm -it --restart=Never curl --image=chainguard/curl:latest -- -s http://urface:8888
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Static Web Server</title>
+    <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
+    <style>
+        html { color-scheme: light dark; }
+        body { font-family: sans-serif; text-align: center; }
+    </style>
+</head>
+<body>
+    <h1>Static Web Server</h1>
+    <h4>A cross-platform, high-performance and asynchronous web server for static files-serving ⚡</h4>
+    <p><small>Visit <a href="https://static-web-server.net" target="_blank">static-web-server.net</a> for documentation and support.</small>
+    </p>
+</body>
+</html>
+pod "curl" deleted from default namespace
+❯ task logs
+task: [test:logs] docker logs k3d-test-cluster-serverlb >output/logs/k3d-test-cluster-serverlb.log 2>&1
+task: [test:logs] docker logs k3d-test-cluster-server-0 >output/logs/k3d-test-cluster-server-0.log 2>&1
+task: [test:logs] docker logs k3d-test-cluster-server-1 >output/logs/k3d-test-cluster-server-1.log 2>&1
+task: [test:logs] docker logs k3d-test-cluster-server-2 >output/logs/k3d-test-cluster-server-2.log 2>&1
+❯ ls -R output/logs
+./                             .keep                          k3d-test-cluster-server-1.log  k3d-test-cluster-serverlb.log
+../                            k3d-test-cluster-server-0.log  k3d-test-cluster-server-2.log
+❯ task clean
+task: [test:delete-cluster] k3d cluster delete test-cluster
+INFO[0000] Deleting cluster 'test-cluster'              
+INFO[0000] Deleting cluster network 'k3d-test-cluster'  
+INFO[0000] Deleting 1 attached volumes...               
+INFO[0000] Removing cluster details from default kubeconfig... 
+INFO[0000] Removing standalone kubeconfig file (if there is one)... 
+INFO[0000] Successfully deleted cluster test-cluster!   
+❯ task test:clean-all
+task: [test:delete-cluster] k3d cluster delete test-cluster
+INFO[0000] No nodes found for cluster 'test-cluster', nothing to delete. 
+INFO[0000] No clusters found                            
+task: [test:clean-all] find output/logs -type f ! -name ".keep" -exec rm -- {} \;
+task: [test:clean-all] find output/logs -type d -empty -delete
+❯ ls -R output/logs
+./     ../    .keep
+❯ 

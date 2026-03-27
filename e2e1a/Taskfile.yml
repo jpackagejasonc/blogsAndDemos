@@ -1,0 +1,27 @@
+# https://taskfile.dev
+
+version: '3'
+
+includes:
+  test: ./tests/Taskfile.yml
+
+tasks:
+  default:
+    cmds:
+      - task -l
+    silent: true
+
+  clean:
+    desc: Alias for test:clean
+    cmds:
+      - task: test:clean
+
+  logs:
+    desc: Alias for test:logs
+    cmds:
+      - task: test:logs
+
+  test:
+    desc: Alias for test:all
+    cmds:
+      - task: test:all

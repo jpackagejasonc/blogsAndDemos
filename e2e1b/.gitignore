@@ -1,0 +1,3 @@
+# don't store the k3d logs in git
+output/logs/*
+!output/logs/.keep
